@@ -1,0 +1,266 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/oxanium";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+
+    --primary: oklch(0.488 0.243 264.376);
+    --primary-foreground: oklch(0.97 0.014 254.604);
+
+    --secondary: oklch(0.967 0.001 286.375);
+    --secondary-foreground: oklch(0.21 0.006 285.885);
+
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: 210 40% 98%;
+
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+
+    --radius: 0.625rem;
+
+    --table-border: #e2e2e2;
+    --table-header: #f7f9f8;
+
+    --purple: #1a47f0;
+    --purple-1: #8177cc;
+    --purple-2: #61598e;
+    --purple-3: #e2ddfa;
+    --purple-4: #1a47f012;
+
+    --blue: #5395d7;
+
+    --font-space-grostesk: 'Space Grotesk', sans-serif;
+
+    --chart-1: oklch(0.845 0.143 164.978);
+
+    --chart-2: oklch(0.696 0.17 162.48);
+
+    --chart-3: oklch(0.596 0.145 163.225);
+
+    --chart-4: oklch(0.508 0.118 165.612);
+
+    --chart-5: oklch(0.432 0.095 166.913);
+
+    --sidebar: oklch(0.985 0 0);
+
+    --sidebar-foreground: oklch(0.145 0 0);
+
+    --sidebar-primary: oklch(0.546 0.245 262.881);
+
+    --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+
+    --sidebar-accent: oklch(0.97 0 0);
+
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+
+    --sidebar-border: oklch(0.922 0 0);
+
+    --sidebar-ring: 0 0% 71%;
+  }
+  .dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+
+    --primary: oklch(0.488 0.243 264.376);
+    --primary-foreground: oklch(0.97 0.014 254.604);
+
+    --secondary: oklch(0.967 0.001 286.375);
+    --secondary-foreground: oklch(0.21 0.006 285.885);
+
+    --muted: 0 0% 97%;
+    --muted-foreground: oklch(0.556 0 0);
+
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: 210 40% 98%;
+
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: 0 0% 71%;
+
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.546 0.245 262.881);
+    --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: 0 0% 71%;
+  }
+  .theme {
+    --font-sans: 'Geist Variable', sans-serif;
+    --font-heading: var(--font-sans);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    color-scheme: light;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  ::-webkit-inner-spin-button,
+  ::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.sidebar-scroll {
+  scrollbar-width: none;
+  scrollbar-color: oklch(0.88 0 0) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 2px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: oklch(0.88 0 0);
+  border-radius: 99px;
+}
+.sidebar-scroll:hover {
+  scrollbar-width: thin;
+}
+.sidebar-scroll:hover::-webkit-scrollbar {
+  width: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.fc-daygrid-day.fc-day-today {
+  position: relative;
+  background: transparent !important;
+}
+
+.fc-daygrid-day.fc-day-today::before {
+  content: '';
+  width: 80%;
+  height: 4px;
+  background-color: #027af2;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+.fc-toolbar-title {
+  font-size: 18px !important;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.fc-listDay-view {
+  border: 0 !important;
+}
+
+.fc-day-other {
+  @apply !bg-gray-100;
+}
+
+.fc-view th[role='presentation'] {
+  border: 0;
+}
+
+.fc-view td[role='presentation'] {
+  border: 0;
+}
+
+.fc-view table {
+  border: 0 !important;
+}
+
+.fc-view td[role='gridcell'] {
+  border-left: 0 !important;
+}
+
+.fc-view tr[role='row'] td:last-child {
+  border-right: 0 !important;
+}
+
+.fc-view tr[role='row']:last-child td {
+  border-bottom: 0 !important;
+}
+
+.fc-header-toolbar {
+  @apply !grid md:grid-cols-3 w-full p-4 !gap-5;
+}
+
+.fc-toolbar-chunk:nth-child(2) {
+  @apply mx-auto;
+}
+
+.fc-toolbar-chunk:last-child {
+  @apply ml-auto;
+}
+
+.fc-button {
+  @apply !bg-light-color/20 !border-none !py-1.5 !px-3 !capitalize !shadow-none !text-[#273237];
+}
+
+.fc-button[title='month view']:first-child {
+  @apply !rounded-l-lg;
+}
+
+.fc-button[title='day view'] {
+  @apply !rounded-r-lg;
+}
+
+.fc-button:hover {
+  @apply !bg-light-color/10;
+}
+
+.fc-prev-button > .fc-icon,
+.fc-next-button > .fc-icon {
+  @apply !grid !place-items-center;
+}
+
+.fc-prev-button > .fc-icon::before,
+.fc-next-button > .fc-icon::before {
+  @apply text-base;
+}
+
+.fc-button[aria-pressed='true'] {
+  @apply !bg-primary !text-white;
+}
